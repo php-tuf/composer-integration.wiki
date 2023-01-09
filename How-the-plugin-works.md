@@ -1,4 +1,3 @@
-## What actually happens under the hood
 Let's first discuss what happens when Composer is downloading package metadata.
 
 Just before it downloads a metadata file, Composer dispatches a `PreFileDownload` event, which the plugin intercepts. If the repository concerned is TUF-protected, then the URL is processed into a TUF target identifier (for example, `https://repo.url/targets/packages.json` will become, simply, `packages.json`). The plugin then passes that identifier to PHP-TUF and asks it to verify that it's a known target. If it is, the plugin asks TUF what the file's expected size is in bytes, and tells Composer to limit the download size to that. (This prevents certain kinds of DOS attacks.)
