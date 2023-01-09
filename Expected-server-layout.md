@@ -1,4 +1,3 @@
-## The expected server layout
 In a TUF-protected Composer repository, we expect two URLs to be exposed:
 
 ```
