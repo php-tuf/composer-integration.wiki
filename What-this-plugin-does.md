@@ -1,4 +1,3 @@
-## What this plugin does
 This plugin works only on Composer repositories. It needs to be explicitly enabled per repository.
 
 For each enabled repository, the goal of the plugin is to run _every_ relevant file download – that means both metadata like `packages.json`, and payloads like packages' ZIP files – through [PHP-TUF](https://github.com/php-tuf/php-tuf), verifying that each downloaded file corresponds to a known, verifiable TUF target.
